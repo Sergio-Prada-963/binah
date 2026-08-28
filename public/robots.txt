@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /binah/
+
+Sitemap: https://sergio-prada-963.github.io/binah/sitemap.xml

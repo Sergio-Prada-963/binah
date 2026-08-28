@@ -1,0 +1,115 @@
+/* Servicios — hero, alternating pillar-detail sections, all-services tile
+   grid and the closing CTA band. Built on nocturne.css tokens + site.css
+   utilities (.container, .section, .kicker, .tile-grid, .cta-band). */
+
+.hero-simple {
+  padding: 84px 0 0;
+}
+.hero-simple .kicker {
+  position: relative;
+  padding-bottom: 12px;
+}
+.hero-simple .kicker::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--color-accent);
+}
+.hero-simple h1 {
+  font-size: clamp(36px, 4.8vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.hero-simple p {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 60ch;
+  color: color-mix(in srgb, var(--color-text) 74%, transparent);
+}
+
+@media (max-width: 640px) {
+  .hero-simple {
+    padding-top: 56px;
+  }
+}
+
+/* — pillar detail sections — */
+.pillar-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 56px;
+  align-items: center;
+  padding: 48px 0 40px;
+  border-top: 1px solid var(--color-divider);
+}
+.pillar-detail:first-of-type {
+  border-top: none;
+  padding-top: 40px;
+}
+.pillar-detail--reverse .pillar-detail__figure {
+  order: -1;
+}
+
+.pillar-detail__badge {
+  margin-bottom: 14px;
+}
+.pillar-detail__text h2 {
+  max-width: 18ch;
+}
+.pillar-detail__text > p {
+  max-width: 46ch;
+  font-size: 15px;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+}
+
+.pillar-detail__items > div {
+  padding: 14px 0;
+}
+.pillar-detail__items b {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  margin-bottom: 4px;
+}
+.pillar-detail__items p {
+  margin: 0;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--color-text) 68%, transparent);
+}
+
+.pillar-detail__figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* — all services — */
+.tile-grid > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.tile-grid > div:hover {
+  background: color-mix(in srgb, var(--color-section) 22%, var(--color-bg));
+}
+.tile-mark {
+  color: var(--color-accent);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* — closing CTA — */
+.cta-band h2 {
+  max-width: 26ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.cta-band .btn {
+  margin-top: var(--space-6);
+}

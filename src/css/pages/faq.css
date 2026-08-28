@@ -1,0 +1,29 @@
+/* FAQ — hero with decorative figure, 4 grouped accordions, closing CTA
+   band. Built on nocturne.css tokens + site.css utilities (.container,
+   .section, .kicker, .hero, .accordion-item, .cta-band). */
+
+.faq-narrow {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.faq-group {
+  margin-bottom: 52px;
+}
+.faq-group:last-child {
+  margin-bottom: 0;
+}
+.faq-group h2 {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+}
+
+.cta-band h2 {
+  max-width: 26ch;
+  margin-inline: auto;
+}

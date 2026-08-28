@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!--#include partials/head-shared.html-->
+  <title data-i18n="meta.title">Proyectos — Binah</title>
+  <meta name="description" content="Casos ilustrativos de automatización, IA y software a la medida. El tipo de problemas que resolvemos." data-i18n="meta.description" data-i18n-attr="content" />
+  <link rel="canonical" href="https://sergio-prada-963.github.io/binah/proyectos/" />
+  <meta property="og:url" content="https://sergio-prada-963.github.io/binah/proyectos/" />
+  <meta property="og:title" content="Proyectos — Binah" />
+  <meta property="og:description" content="Casos ilustrativos de automatización, IA y software a la medida. El tipo de problemas que resolvemos." />
+  <link rel="stylesheet" href="/css/pages/proyectos.css" />
+</head>
+<body>
+  <!--#include partials/preloader.html-->
+  <!--#include partials/header.html-->
+
+  <main id="main">
+    <section class="container hero" style="grid-template-columns: 1fr; padding-bottom: 8px;">
+      <div>
+        <span class="kicker" data-i18n="hero.kicker">Proyectos</span>
+        <h1 style="max-width: 20ch;" data-i18n="hero.title">El tipo de problemas que resolvemos.</h1>
+        <p data-i18n="hero.sub">Tres proyectos representativos: qué estaba roto, qué construimos y qué cambió en la operación.</p>
+        <p style="margin: 0; font-size: 13px; color: color-mix(in srgb, var(--color-text) 50%, transparent);" data-i18n="hero.note">Ejemplos ilustrativos con cifras de referencia. Mándanos tus casos reales y los reemplazamos por los tuyos.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <article class="case-section">
+        <div class="case-grid">
+          <div class="case-text">
+            <span class="tag tag-accent" data-i18n="cases.0.tag">Automatización</span>
+            <h2 data-i18n="cases.0.title">Una operación que dejó de copiar y pegar</h2>
+            <p><strong data-i18n="labels.problem">El problema:</strong> <span data-i18n="cases.0.problem">Cada pedido se pasaba a mano entre el chat de ventas, la factura y el inventario. Tres personas, errores diarios y ningún reporte confiable.</span></p>
+            <p><strong data-i18n="labels.solution">Lo que hicimos:</strong> <span data-i18n="cases.0.solution">Flujos en n8n que toman el pedido, generan la factura, descuentan inventario, avisan al cliente y consolidan todo en un reporte diario.</span></p>
+            <div class="stat-row case-metrics">
+              <div class="stat"><b data-i18n="cases.0.metrics.0.v">~15 h</b><span data-i18n="cases.0.metrics.0.k">semanales liberadas</span></div>
+              <div class="stat"><b data-i18n="cases.0.metrics.1.v">1 fuente</b><span data-i18n="cases.0.metrics.1.k">de verdad en datos</span></div>
+              <div class="stat"><b data-i18n="cases.0.metrics.2.v">3 sem.</b><span data-i18n="cases.0.metrics.2.k">de implementación</span></div>
+            </div>
+            <div class="case-stack">
+              <span class="tag tag-outline" data-i18n="cases.0.stack.0">n8n</span>
+              <span class="tag tag-outline" data-i18n="cases.0.stack.1">PostgreSQL</span>
+              <span class="tag tag-outline" data-i18n="cases.0.stack.2">APIs</span>
+              <span class="tag tag-outline" data-i18n="cases.0.stack.3">WhatsApp</span>
+            </div>
+          </div>
+          <div class="case-figure">
+            <div class="case-figure__panel" style="border-radius: var(--radius-lg); background: linear-gradient(160deg, color-mix(in srgb, var(--color-section) 34%, var(--color-bg)), var(--color-bg));">
+              <svg viewBox="0 0 440 300" style="width:100%;height:auto;display:block;" fill="none" aria-hidden="true">
+                <g stroke="var(--color-neutral-700)" fill="var(--color-bg)">
+                  <rect x="24" y="126" width="82" height="40" rx="6"></rect><rect x="176" y="52" width="88" height="40" rx="6"></rect>
+                  <rect x="176" y="126" width="88" height="40" rx="6"></rect><rect x="176" y="200" width="88" height="40" rx="6"></rect>
+                  <rect x="334" y="126" width="82" height="40" rx="6"></rect>
+                </g>
+                <g stroke="var(--color-accent)" stroke-width="1.3" stroke-dasharray="5 7">
+                  <path d="M106 146h30a8 8 0 008-8V80a8 8 0 018-8h32M106 146h70M106 146h30a8 8 0 018 8v58a8 8 0 008 8h32"></path>
+                  <animate attributeName="stroke-dashoffset" values="0;-48" dur="3s" repeatCount="indefinite"></animate>
+                </g>
+                <g stroke="var(--color-accent-700)" stroke-width="1.2"><path d="M264 72h34a8 8 0 018 8v58a8 8 0 008 8h20M264 146h70M264 220h34a8 8 0 008-8v-58a8 8 0 018-8h20"></path></g>
+                <g fill="var(--color-accent-400)"><circle cx="65" cy="146" r="3.5"></circle><circle cx="375" cy="146" r="3.5"></circle></g>
+                <g fill="color-mix(in srgb, var(--color-text) 50%, transparent)" font-size="11" font-family="Inter, sans-serif">
+                  <text x="34" y="150">pedido</text><text x="192" y="76">factura</text><text x="192" y="150">stock</text><text x="192" y="224">aviso</text><text x="348" y="150">reporte</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-section case-section--reverse">
+        <div class="case-grid">
+          <div class="case-text">
+            <span class="tag tag-accent" data-i18n="cases.1.tag">IA</span>
+            <h2 data-i18n="cases.1.title">Un agente que atiende y agenda solo</h2>
+            <p><strong data-i18n="labels.problem">El problema:</strong> <span data-i18n="cases.1.problem">El WhatsApp de la empresa recibía cientos de mensajes repetidos y las citas se perdían entre conversaciones.</span></p>
+            <p><strong data-i18n="labels.solution">Lo que hicimos:</strong> <span data-i18n="cases.1.solution">Un agente de IA que responde con la información real del negocio, agenda directo en el calendario, registra el contacto en el CRM y escala a una persona cuando la consulta se sale del guion.</span></p>
+            <div class="stat-row case-metrics">
+              <div class="stat"><b data-i18n="cases.1.metrics.0.v">24/7</b><span data-i18n="cases.1.metrics.0.k">atención</span></div>
+              <div class="stat"><b data-i18n="cases.1.metrics.1.v">~70 %</b><span data-i18n="cases.1.metrics.1.k">resuelto sin humano</span></div>
+              <div class="stat"><b data-i18n="cases.1.metrics.2.v">&lt; 1 min</b><span data-i18n="cases.1.metrics.2.k">primera respuesta</span></div>
+            </div>
+            <div class="case-stack">
+              <span class="tag tag-outline" data-i18n="cases.1.stack.0">Claude</span>
+              <span class="tag tag-outline" data-i18n="cases.1.stack.1">MCP</span>
+              <span class="tag tag-outline" data-i18n="cases.1.stack.2">Node.js</span>
+              <span class="tag tag-outline" data-i18n="cases.1.stack.3">Calendario</span>
+            </div>
+          </div>
+          <div class="case-figure">
+            <div class="case-figure__panel" style="border-radius: var(--radius-lg); background: linear-gradient(160deg, color-mix(in srgb, var(--color-section) 34%, var(--color-bg)), var(--color-bg));">
+              <svg viewBox="0 0 440 300" style="width:100%;height:auto;display:block;" fill="none" aria-hidden="true">
+                <g stroke="var(--color-neutral-700)">
+                  <rect x="30" y="46" width="150" height="26" rx="13"></rect><rect x="30" y="88" width="118" height="26" rx="13"></rect>
+                  <rect x="62" y="196" width="118" height="26" rx="13" stroke="var(--color-accent-700)"></rect><rect x="30" y="238" width="150" height="26" rx="13"></rect>
+                </g>
+                <g stroke="var(--color-accent)" stroke-width="1.4">
+                  <circle cx="330" cy="150" r="26"></circle><circle cx="330" cy="150" r="46" stroke="var(--color-accent-700)" stroke-dasharray="4 7"></circle>
+                  <circle cx="330" cy="150" r="70" stroke="var(--color-neutral-800)" stroke-dasharray="none"></circle>
+                </g>
+                <circle cx="330" cy="150" r="5" fill="var(--color-accent)"></circle>
+                <g stroke="var(--color-accent-700)" stroke-width="1.2"><path d="M284 150h-70M330 80V60M330 220v20M260 150"></path></g>
+                <g stroke="var(--color-neutral-700)" fill="var(--color-bg)"><rect x="292" y="26" width="76" height="26" rx="6"></rect><rect x="292" y="248" width="76" height="26" rx="6"></rect></g>
+                <g fill="color-mix(in srgb, var(--color-text) 50%, transparent)" font-size="11" font-family="Inter, sans-serif">
+                  <text x="304" y="43">agenda</text><text x="306" y="265">CRM</text><text x="76" y="213">respuesta</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case-section">
+        <div class="case-grid">
+          <div class="case-text">
+            <span class="tag tag-accent" data-i18n="cases.2.tag">Producto</span>
+            <h2 data-i18n="cases.2.title">Un sistema interno hecho a la medida</h2>
+            <p><strong data-i18n="labels.problem">El problema:</strong> <span data-i18n="cases.2.problem">La información vivía en cinco hojas de cálculo distintas y nadie sabía cuál era la versión buena.</span></p>
+            <p><strong data-i18n="labels.solution">Lo que hicimos:</strong> <span data-i18n="cases.2.solution">Backend, APIs y un panel propio para gestionar clientes, operación e indicadores en un solo lugar, con permisos por rol y respaldos automáticos.</span></p>
+            <div class="stat-row case-metrics">
+              <div class="stat"><b data-i18n="cases.2.metrics.0.v">5 → 1</b><span data-i18n="cases.2.metrics.0.k">herramientas</span></div>
+              <div class="stat"><b data-i18n="cases.2.metrics.1.v">Tiempo real</b><span data-i18n="cases.2.metrics.1.k">indicadores</span></div>
+              <div class="stat"><b data-i18n="cases.2.metrics.2.v">Por roles</b><span data-i18n="cases.2.metrics.2.k">permisos</span></div>
+            </div>
+            <div class="case-stack">
+              <span class="tag tag-outline" data-i18n="cases.2.stack.0">React</span>
+              <span class="tag tag-outline" data-i18n="cases.2.stack.1">Node.js</span>
+              <span class="tag tag-outline" data-i18n="cases.2.stack.2">PostgreSQL</span>
+              <span class="tag tag-outline" data-i18n="cases.2.stack.3">Docker</span>
+            </div>
+          </div>
+          <div class="case-figure">
+            <div class="case-figure__panel" style="border-radius: var(--radius-lg); background: linear-gradient(160deg, color-mix(in srgb, var(--color-section) 34%, var(--color-bg)), var(--color-bg));">
+              <svg viewBox="0 0 440 300" style="width:100%;height:auto;display:block;" fill="none" aria-hidden="true">
+                <rect x="30" y="34" width="380" height="232" rx="8" stroke="var(--color-neutral-700)"></rect>
+                <path d="M30 66h380M130 66v200" stroke="var(--color-neutral-700)"></path>
+                <g stroke="var(--color-neutral-600)"><path d="M52 92h56M52 118h56M52 144h40M52 170h50"></path></g>
+                <g stroke="var(--color-accent-700)" stroke-width="1"><path d="M156 236h230"></path></g>
+                <g fill="color-mix(in srgb, var(--color-accent) 26%, transparent)">
+                  <rect x="164" y="186" width="26" height="50"></rect><rect x="206" y="160" width="26" height="76"></rect>
+                  <rect x="248" y="196" width="26" height="40"></rect><rect x="290" y="132" width="26" height="104"></rect><rect x="332" y="168" width="26" height="68"></rect>
+                </g>
+                <path d="M177 186l42-26 42 36 42-64 42 36" stroke="var(--color-accent)" stroke-width="1.4"></path>
+                <g fill="var(--color-accent-400)"><circle cx="177" cy="186" r="3"></circle><circle cx="219" cy="160" r="3"></circle><circle cx="261" cy="196" r="3"></circle><circle cx="303" cy="132" r="3"></circle><circle cx="345" cy="168" r="3"></circle></g>
+                <g fill="color-mix(in srgb, var(--color-text) 46%, transparent)" font-size="11" font-family="Inter, sans-serif">
+                  <text x="52" y="56">panel</text><text x="164" y="110">ventas por semana</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="container section">
+      <h6 class="kicker" data-i18n="more.title">Otros trabajos típicos</h6>
+
+      <div class="tile-grid">
+        <div>
+          <span class="tile-tag" data-i18n="more.items.0.tag">Landing</span>
+          <h4 data-i18n="more.items.0.title">Página para campañas</h4>
+          <p data-i18n="more.items.0.body">Rápida, medible y lista para publicidad.</p>
+        </div>
+        <div>
+          <span class="tile-tag" data-i18n="more.items.1.tag">API</span>
+          <h4 data-i18n="more.items.1.title">Integración con proveedores</h4>
+          <p data-i18n="more.items.1.body">Conectar sistemas que no hablaban entre sí.</p>
+        </div>
+        <div>
+          <span class="tile-tag" data-i18n="more.items.2.tag">Migración</span>
+          <h4 data-i18n="more.items.2.title">Cambio de plataforma</h4>
+          <p data-i18n="more.items.2.body">Mover datos sin detener la operación.</p>
+        </div>
+        <div>
+          <span class="tile-tag" data-i18n="more.items.3.tag">MCP</span>
+          <h4 data-i18n="more.items.3.title">Herramientas para IA</h4>
+          <p data-i18n="more.items.3.body">Exponer tus sistemas a un agente con permisos.</p>
+        </div>
+        <div>
+          <span class="tile-tag" data-i18n="more.items.4.tag">Datos</span>
+          <h4 data-i18n="more.items.4.title">Reportes automáticos</h4>
+          <p data-i18n="more.items.4.body">El informe que hoy alguien arma a mano.</p>
+        </div>
+        <div>
+          <span class="tile-tag" data-i18n="more.items.5.tag">Soporte</span>
+          <h4 data-i18n="more.items.5.title">Rescate de proyecto</h4>
+          <p data-i18n="more.items.5.body">Retomar código que quedó a medias.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="cta-band">
+        <h2 style="margin: 0 0 20px; max-width: 20ch; margin-inline: auto;" data-i18n="cta.title">¿Tu caso se parece a alguno de estos?</h2>
+        <a class="btn btn-primary" data-wa-msg="waGreeting" target="_blank" rel="noopener" data-i18n="cta.button">Cuéntanos por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <!--#include partials/footer.html-->
+  <!--#include partials/whatsapp-button.html-->
+
+  <script type="module" src="/pages/proyectos.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+/* Site layer — built on top of nocturne.css tokens/components. Shared structure
+   (header, footer, floating WhatsApp button) plus a few recurring page patterns
+   (kicker, hero, cta band, tile grid, divider list, stat row, accordion). */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+/* — skip link — */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: var(--space-3);
+  top: var(--space-3);
+}
+
+/* — header — */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  border-bottom: 1px solid var(--color-divider);
+}
+.site-header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding-block: var(--space-3);
+}
+.site-header__brand {
+  display: inline-flex;
+  margin-right: auto;
+}
+.site-header__brand img {
+  display: block;
+}
+
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.nav-toggle__bar {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-text);
+}
+.nav-toggle:hover {
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.nav-link {
+  padding: 6px 2px;
+  color: var(--color-text);
+  opacity: 0.85;
+  text-decoration: none;
+}
+.nav-link:hover,
+.nav-link[aria-current='page'] {
+  color: var(--color-accent);
+  opacity: 1;
+}
+.lang-switch {
+  margin-left: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-divider);
+    padding: var(--space-4) 28px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease, opacity 0.2s ease;
+  }
+  .nav-menu.is-open {
+    max-height: 420px;
+    opacity: 1;
+  }
+  .lang-switch {
+    margin-left: 0;
+    margin-top: var(--space-2);
+  }
+}
+
+/* — footer — */
+.site-footer {
+  border-top: 1px solid var(--color-divider);
+}
+.site-footer__inner {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 64px 28px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.site-footer__brand {
+  margin-right: auto;
+}
+.site-footer__tagline {
+  margin: 0;
+  opacity: 0.75;
+  font-size: 14px;
+}
+.site-footer__links {
+  display: flex;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+.site-footer__links a {
+  font-size: 14px;
+  color: var(--color-text);
+  opacity: 0.8;
+  text-decoration: none;
+}
+.site-footer__links a:hover {
+  color: var(--color-accent);
+  opacity: 1;
+}
+@media (max-width: 640px) {
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .site-footer__links {
+    margin-left: 0;
+  }
+}
+
+/* — floating WhatsApp button — */
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-divider);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+}
+.wa-float svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+.wa-float:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.wa-float:hover svg {
+  color: var(--color-accent);
+}
+.wa-float:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .wa-float span {
+    display: none;
+  }
+  .wa-float {
+    padding: 12px;
+    border-radius: 50%;
+  }
+}
+
+/* — recurring section patterns — */
+.kicker {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+}
+.section {
+  padding-block: var(--space-8);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+  padding-block: var(--space-8);
+}
+.hero-atmosphere {
+  position: absolute;
+  z-index: -1;
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-figure {
+    order: -1;
+  }
+}
+
+.cta-band {
+  background: linear-gradient(135deg, var(--color-section), var(--color-section-glow));
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+.cta-band .btn-primary {
+  border-color: var(--color-neutral-100);
+  color: var(--color-neutral-100);
+}
+.cta-band .btn-primary:hover {
+  background: color-mix(in srgb, var(--color-neutral-100) 14%, transparent);
+}
+.band-full {
+  background: linear-gradient(135deg, var(--color-section), var(--color-section-glow));
+  padding-block: var(--space-8);
+  text-align: center;
+}
+
+.tile-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--color-divider);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.tile-grid > * {
+  background: var(--color-bg);
+  padding: var(--space-4);
+}
+@media (min-width: 640px) {
+  .tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.divider-list > * {
+  border-top: 1px solid var(--color-divider);
+  padding-block: var(--space-3);
+}
+.divider-list > *:first-child {
+  border-top: none;
+}
+
+.stat-row {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+.stat-row .stat b {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 28px;
+  color: var(--color-accent-300);
+}
+.stat-row .stat span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* — FAQ-style accordion, native <details>/<summary> — */
+.accordion-item {
+  border-top: 1px solid var(--color-divider);
+  padding-block: var(--space-3);
+}
+.accordion-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 16px;
+}
+.accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+.accordion-item summary .chevron {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  transition: transform 0.2s ease;
+}
+.accordion-item[open] summary .chevron {
+  transform: rotate(180deg);
+}
+.accordion-item .accordion-body {
+  margin-top: var(--space-2);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* — preloader — shown once per session (gated in head-shared.html's inline
+   script via sessionStorage), never on repeat page navigations. Stroke-draw
+   reveal of the brand mark, reusing the exact favicon glyph. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html[data-preload='show'] {
+  overflow: hidden;
+}
+html[data-preload='skip'] .preloader,
+html[data-preload='done'] .preloader {
+  display: none;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  opacity: 1;
+  transition: opacity 400ms var(--ease-out);
+}
+.preloader.is-hiding {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader__mark {
+  width: 56px;
+  height: 56px;
+  transform: scale(1);
+  transition: transform 400ms var(--ease-out);
+}
+.preloader.is-hiding .preloader__mark {
+  transform: scale(0.94);
+}
+.preloader__mark path {
+  fill: var(--color-accent);
+  fill-opacity: 0;
+}
+html[data-preload='show'] .preloader__mark path {
+  animation:
+    preloader-draw 640ms var(--ease-in-out) forwards,
+    preloader-fill 220ms var(--ease-out) 480ms forwards;
+}
+@keyframes preloader-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes preloader-fill {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+/* — i18n — */
+html[data-lang='en']:not([data-i18n-ready]) [data-i18n] {
+  visibility: hidden;
+}
+
+/* — motion — */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

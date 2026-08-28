@@ -1,0 +1,101 @@
+/* Quienes-Somos — pulsing hero atmosphere, "por qué Binah" + values + "cómo
+   trabajamos" sections, stack band, split CTA band. Built on nocturne.css
+   tokens + site.css utilities (.container, .section, .kicker, .hero,
+   .divider-list, .cta-band). */
+
+.hero .hero-atmosphere {
+  top: -90px;
+  right: -8%;
+  left: auto;
+  width: 60%;
+  max-width: 760px;
+  height: auto;
+  animation: binahPulse 10s ease-in-out infinite;
+}
+@keyframes binahPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.65; }
+}
+@media (max-width: 860px) {
+  .hero .hero-atmosphere {
+    width: 90%;
+    right: -10%;
+    top: -40px;
+  }
+}
+
+.hero h1 {
+  font-size: clamp(36px, 4.8vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.hero p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-text) 74%, transparent);
+}
+
+.why-grid,
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 52px;
+  align-items: center;
+  border-top: 1px solid var(--color-divider);
+  padding-top: 48px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+.value-card {
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--color-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.value-card:hover {
+  box-shadow: inset 0 0 0 1px var(--color-accent-700);
+}
+
+.how-list li {
+  display: flex;
+  gap: 12px;
+  font-size: 15px;
+}
+.arrow-mark {
+  color: var(--color-accent-400);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cta-band--split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+.cta-band--split .btn {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .why-grid,
+  .how-grid {
+    padding-top: 32px;
+  }
+}
